@@ -1,0 +1,147 @@
+Resources:
+  # Launches an EC2 instance. Configure its AMI, instance type, networking,
+  # storage, access controls, and optional operational settings below.
+  Instance:
+    Type: AWS::EC2::Instance
+    Properties:
+      # Optional legacy instance metadata; its contents are not interpreted by EC2.
+      AdditionalInfo: String
+
+      # Dedicated-host affinity setting; used with a dedicated host.
+      Affinity: String
+
+      # Availability Zone for the instance. Must be compatible with its subnet.
+      AvailabilityZone: String
+
+      # Configures the instance's root and additional EBS or instance-store devices.
+      BlockDeviceMappings:
+        - BlockDeviceMapping
+
+      # Sets CPU core count and threads per core, where supported.
+      CpuOptions:
+        CpuOptions
+
+      # Configures CPU credit behavior for burstable instance types.
+      CreditSpecification:
+        CreditSpecification
+
+      # Prevents API requests from terminating the instance when enabled.
+      DisableApiTermination: Boolean
+
+      # Enables EBS optimization, where supported by the instance type.
+      EbsOptimized: Boolean
+
+      # Optional Elastic GPU attachments; availability depends on instance type and Region.
+      ElasticGpuSpecifications:
+        - ElasticGpuSpecification
+
+      # Optional Elastic Inference accelerators; availability depends on instance type and Region.
+      ElasticInferenceAccelerators:
+        - ElasticInferenceAccelerator
+
+      # Enables Nitro Enclave settings for supported instance types.
+      EnclaveOptions:
+        EnclaveOptions
+
+      # Enables hibernation at launch when the instance type and configuration support it.
+      HibernationOptions:
+        HibernationOptions
+
+      # ID of the dedicated host on which to launch the instance.
+      HostId: String
+
+      # Resource group ARN used to target a host resource group for placement.
+      HostResourceGroupArn: String
+
+      # IAM instance profile that grants the instance AWS permissions.
+      IamInstanceProfile: String
+
+      # AMI ID used to launch the instance; required unless supplied by a launch template.
+      ImageId: String
+
+      # Determines whether OS-initiated shutdown stops or terminates the instance.
+      InstanceInitiatedShutdownBehavior: String
+
+      # EC2 instance type, which determines compute, memory, and network capacity.
+      InstanceType: String
+
+      # Requests a number of IPv6 addresses for the primary network interface.
+      Ipv6AddressCount: Integer
+
+      # Assigns specific IPv6 addresses to the primary network interface.
+      Ipv6Addresses:
+        - InstanceIpv6Address
+
+      # Optional kernel ID override; generally used with specialized AMIs.
+      KernelId: String
+
+      # EC2 key pair name for SSH access on supported AMIs.
+      KeyName: String
+
+      # Launch-template configuration; values here can override template settings.
+      LaunchTemplate:
+        LaunchTemplateSpecification
+
+      # Specifies licenses to associate with the instance.
+      LicenseSpecifications:
+        - LicenseSpecification
+
+      # Configures instance metadata service options, including token requirements.
+      MetadataOptions:
+        MetadataOptions
+
+      # Enables detailed CloudWatch monitoring when true.
+      Monitoring: Boolean
+
+      # Configures network interfaces, including subnet, private IPs, and security groups.
+      NetworkInterfaces:
+        - NetworkInterface
+
+      # Placement group for instance placement; must exist and support the instance type.
+      PlacementGroupName: String
+
+      # Controls the format and hostname-related options for the private DNS name.
+      PrivateDnsNameOptions:
+        PrivateDnsNameOptions
+
+      # Assigns a specific private IPv4 address in the selected subnet.
+      PrivateIpAddress: String
+
+      # Copies instance tags to EBS volumes created at launch when enabled.
+      PropagateTagsToVolumeOnCreation: Boolean
+
+      # Optional RAM disk ID; generally used with specialized AMIs.
+      RamdiskId: String
+
+      # Security group IDs to associate with the instance; typically used with VPCs.
+      SecurityGroupIds:
+        - String
+
+      # Security group names; supported for EC2-Classic or default VPC cases.
+      SecurityGroups:
+        - String
+
+      # Controls whether the instance performs source/destination checks.
+      # Disable this for network appliances such as NAT instances.
+      SourceDestCheck: Boolean
+
+      # Associates Systems Manager State Manager documents with the instance at launch.
+      SsmAssociations:
+        - SsmAssociation
+
+      # VPC subnet in which to launch the instance.
+      SubnetId: String
+
+      # Tags applied to the instance.
+      Tags:
+        - Tag
+
+      # Instance tenancy, such as default, dedicated, or host.
+      Tenancy: String
+
+      # User-data script or cloud-init configuration, typically base64-encoded.
+      UserData: String
+
+      # Attaches existing EBS volumes to the instance.
+      Volumes:
+        - Volume
